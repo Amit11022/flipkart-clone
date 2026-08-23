@@ -272,11 +272,11 @@ function ManageProducts() {
                                                     {product.name}
                                                 </Link>
                                             </td>
-                                            <td>{product.brand}</td>
-                                            <td>
+                                            <td data-label="Brand">{product.brand}</td>
+                                            <td data-label="Category">
                                                 <span className="cat-tag">{product.category}</span>
                                             </td>
-                                            <td>
+                                            <td data-label="Price">
                                                 <div className="col-price">
                                                     <span className="p-price">₹{(product.discountPrice || product.price).toLocaleString()}</span>
                                                     {product.discountPrice && (
@@ -284,12 +284,12 @@ function ManageProducts() {
                                                     )}
                                                 </div>
                                             </td>
-                                            <td>
+                                            <td data-label="Stock">
                                                 <span className={product.stock <= 0 ? "out-of-stock" : "in-stock"}>
                                                     {product.stock} left
                                                 </span>
                                             </td>
-                                            <td>
+                                            <td data-label="Actions">
                                                 <div className="col-actions">
                                                     <button
                                                         onClick={() => openEditModal(product)}
@@ -434,17 +434,16 @@ function ManageProducts() {
 
                                     {/* Previews Grid for existing and new images */}
                                     {(existingImages.length > 0 || newImagePreviews.length > 0) && (
-                                        <div className="image-previews-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
+                                        <div className="edit-previews-grid">
                                             {/* Existing Images */}
                                             {existingImages.map((img, index) => (
-                                                <div key={`existing-${index}`} className="preview-card" style={{ position: "relative", border: "1px solid var(--border-light)", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "70px", background: "white", padding: "4px" }}>
-                                                    <img src={getImageUrl(img)} alt={`Existing ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                                                <div key={`existing-${index}`} className="edit-preview-card">
+                                                    <img src={getImageUrl(img)} alt={`Existing ${index + 1}`} />
                                                     <button
                                                         type="button"
-                                                        className="remove-preview-btn"
+                                                        className="edit-remove-btn"
                                                         onClick={() => removeExistingImage(index)}
                                                         title="Delete image"
-                                                        style={{ position: "absolute", top: "2px", right: "2px", background: "rgba(0,0,0,0.6)", color: "white", border: "none", borderRadius: "50%", width: "16px", height: "16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", cursor: "pointer" }}
                                                     >
                                                         ✕
                                                     </button>
@@ -453,14 +452,13 @@ function ManageProducts() {
                                             
                                             {/* New Images */}
                                             {newImagePreviews.map((preview, index) => (
-                                                <div key={`new-${index}`} className="preview-card" style={{ position: "relative", border: "1px solid var(--fk-blue-light)", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "70px", background: "white", padding: "4px" }}>
-                                                    <img src={preview} alt={`Selected ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                                                <div key={`new-${index}`} className="edit-preview-card new-file">
+                                                    <img src={preview} alt={`Selected ${index + 1}`} />
                                                     <button
                                                         type="button"
-                                                        className="remove-preview-btn"
+                                                        className="edit-remove-btn"
                                                         onClick={() => removeNewImage(index)}
                                                         title="Remove file"
-                                                        style={{ position: "absolute", top: "2px", right: "2px", background: "rgba(229,57,53,0.85)", color: "white", border: "none", borderRadius: "50%", width: "16px", height: "16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", cursor: "pointer" }}
                                                     >
                                                         ✕
                                                     </button>

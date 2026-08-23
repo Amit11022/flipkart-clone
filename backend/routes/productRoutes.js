@@ -117,6 +117,11 @@ router.put(
 
     adminOnly,
 
+    upload.array(
+        "images",
+        5
+    ),
+
     updateProduct
 );
 

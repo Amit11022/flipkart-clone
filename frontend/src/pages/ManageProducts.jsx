@@ -30,6 +30,11 @@ function ManageProducts() {
         description: ""
     });
 
+    // Images editing states
+    const [existingImages, setExistingImages] = useState([]);
+    const [newImages, setNewImages] = useState([]);
+    const [newImagePreviews, setNewImagePreviews] = useState([]);
+
     const categories = [
         "Mobiles",
         "Laptops",
@@ -96,6 +101,9 @@ function ManageProducts() {
             stock: product.stock || "",
             description: product.description || ""
         });
+        setExistingImages(product.images || []);
+        setNewImages([]);
+        setNewImagePreviews([]);
     };
 
     const closeEditModal = () => {
@@ -112,6 +120,29 @@ function ManageProducts() {
         });
     };
 
+    const handleNewImageChange = (e) => {
+        const files = Array.from(e.target.files);
+        if (existingImages.length + newImages.length + files.length > 5) {
+            toast.error("Total images cannot exceed 5.");
+            return;
+        }
+        const updatedNewImages = [...newImages, ...files];
+        setNewImages(updatedNewImages);
+        const previews = updatedNewImages.map(file => URL.createObjectURL(file));
+        setNewImagePreviews(previews);
+    };
+
+    const removeExistingImage = (index) => {
+        setExistingImages(existingImages.filter((_, i) => i !== index));
+    };
+
+    const removeNewImage = (index) => {
+        const updatedNewImages = newImages.filter((_, i) => i !== index);
+        setNewImages(updatedNewImages);
+        const previews = updatedNewImages.map(file => URL.createObjectURL(file));
+        setNewImagePreviews(previews);
+    };
+
     const handleEditSubmit = async (e) => {
         e.preventDefault();
 
@@ -121,15 +152,38 @@ function ManageProducts() {
             return;
         }
 
+        if (existingImages.length + newImages.length === 0) {
+            toast.error("At least 1 product image is required.");
+            return;
+        }
+
         try {
-            const response = await api.put(`/products/${editingProduct._id}`, {
-                name: editFormData.name.trim(),
-                brand: editFormData.brand.trim(),
-                category: editFormData.category,
-                price: Number(editFormData.price),
-                discountPrice: editFormData.discountPrice ? Number(editFormData.discountPrice) : undefined,
-                stock: Number(editFormData.stock),
-                description: editFormData.description.trim()
+            // Build Multipart Form Data
+            const formData = new FormData();
+            formData.append("name", editFormData.name.trim());
+            formData.append("brand", editFormData.brand.trim());
+            formData.append("category", editFormData.category);
+            formData.append("price", Number(editFormData.price));
+            
+            if (editFormData.discountPrice) {
+                formData.append("discountPrice", Number(editFormData.discountPrice));
+            }
+            
+            formData.append("stock", Number(editFormData.stock));
+            formData.append("description", editFormData.description.trim());
+            
+            // Append remaining existing images
+            formData.append("images", JSON.stringify(existingImages));
+            
+            // Append newly uploaded images
+            newImages.forEach(file => {
+                formData.append("images", file);
+            });
+
+            const response = await api.put(`/products/${editingProduct._id}`, formData, {
+                headers: {
+                    "Content-Type": "multipart/form-data"
+                }
             });
 
             toast.success(response.data?.message || "Product updated successfully!");
@@ -222,28 +276,34 @@ function ManageProducts() {
                                             <td>
                                                 <span className="cat-tag">{product.category}</span>
                                             </td>
-                                            <td className="col-price">
-                                                <span className="p-price">₹{(product.discountPrice || product.price).toLocaleString()}</span>
-                                                {product.discountPrice && (
-                                                    <span className="p-orig">₹{product.price.toLocaleString()}</span>
-                                                )}
+                                            <td>
+                                                <div className="col-price">
+                                                    <span className="p-price">₹{(product.discountPrice || product.price).toLocaleString()}</span>
+                                                    {product.discountPrice && (
+                                                        <span className="p-orig">₹{product.price.toLocaleString()}</span>
+                                                    )}
+                                                </div>
                                             </td>
-                                            <td className={product.stock <= 0 ? "out-of-stock" : "in-stock"}>
-                                                {product.stock} left
+                                            <td>
+                                                <span className={product.stock <= 0 ? "out-of-stock" : "in-stock"}>
+                                                    {product.stock} left
+                                                </span>
                                             </td>
-                                            <td className="col-actions">
-                                                <button
-                                                    onClick={() => openEditModal(product)}
-                                                    className="action-btn edit-btn"
-                                                >
-                                                    ✏️ Edit
-                                                </button>
-                                                <button
-                                                    onClick={() => handleDelete(product._id, product.name)}
-                                                    className="action-btn delete-btn"
-                                                >
-                                                    ✕ Delete
-                                                </button>
+                                            <td>
+                                                <div className="col-actions">
+                                                    <button
+                                                        onClick={() => openEditModal(product)}
+                                                        className="action-btn edit-btn"
+                                                    >
+                                                        ✏️ Edit
+                                                    </button>
+                                                    <button
+                                                        onClick={() => handleDelete(product._id, product.name)}
+                                                        className="action-btn delete-btn"
+                                                    >
+                                                        ✕ Delete
+                                                    </button>
+                                                </div>
                                             </td>
                                         </tr>
                                     );
@@ -347,6 +407,67 @@ function ManageProducts() {
                                         onChange={handleEditChange}
                                         rows="4"
                                     />
+                                </div>
+
+                                {/* IMAGE MANAGEMENT */}
+                                <div className="form-group">
+                                    <label>Product Images <span className="label-note">(1 to 5 total images)</span></label>
+                                    
+                                    {/* Upload trigger */}
+                                    <div className="image-upload-wrapper" style={{ marginBottom: "16px" }}>
+                                        <label htmlFor="edit-image-input" className="image-upload-dropzone" style={{ padding: "16px", cursor: "pointer", border: "1px dashed var(--border-medium)", borderRadius: "var(--radius-sm)", display: "flex", flexDirection: "column", alignItems: "center", background: "#fafafa" }}>
+                                            <span className="upload-icon" style={{ fontSize: "20px", marginBottom: "4px" }}>📷</span>
+                                            <span style={{ fontSize: "13px", fontWeight: "600", color: "var(--text-secondary)" }}>Click to add new image files</span>
+                                            <span className="upload-limit-text" style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }}>
+                                                {existingImages.length + newImages.length}/5 total selected
+                                            </span>
+                                        </label>
+                                        <input
+                                            type="file"
+                                            id="edit-image-input"
+                                            accept="image/*"
+                                            multiple
+                                            onChange={handleNewImageChange}
+                                            style={{ display: "none" }}
+                                        />
+                                    </div>
+
+                                    {/* Previews Grid for existing and new images */}
+                                    {(existingImages.length > 0 || newImagePreviews.length > 0) && (
+                                        <div className="image-previews-grid" style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "10px" }}>
+                                            {/* Existing Images */}
+                                            {existingImages.map((img, index) => (
+                                                <div key={`existing-${index}`} className="preview-card" style={{ position: "relative", border: "1px solid var(--border-light)", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "70px", background: "white", padding: "4px" }}>
+                                                    <img src={getImageUrl(img)} alt={`Existing ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                                                    <button
+                                                        type="button"
+                                                        className="remove-preview-btn"
+                                                        onClick={() => removeExistingImage(index)}
+                                                        title="Delete image"
+                                                        style={{ position: "absolute", top: "2px", right: "2px", background: "rgba(0,0,0,0.6)", color: "white", border: "none", borderRadius: "50%", width: "16px", height: "16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", cursor: "pointer" }}
+                                                    >
+                                                        ✕
+                                                    </button>
+                                                </div>
+                                            ))}
+                                            
+                                            {/* New Images */}
+                                            {newImagePreviews.map((preview, index) => (
+                                                <div key={`new-${index}`} className="preview-card" style={{ position: "relative", border: "1px solid var(--fk-blue-light)", borderRadius: "var(--radius-sm)", overflow: "hidden", height: "70px", background: "white", padding: "4px" }}>
+                                                    <img src={preview} alt={`Selected ${index + 1}`} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                                                    <button
+                                                        type="button"
+                                                        className="remove-preview-btn"
+                                                        onClick={() => removeNewImage(index)}
+                                                        title="Remove file"
+                                                        style={{ position: "absolute", top: "2px", right: "2px", background: "rgba(229,57,53,0.85)", color: "white", border: "none", borderRadius: "50%", width: "16px", height: "16px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", cursor: "pointer" }}
+                                                    >
+                                                        ✕
+                                                    </button>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
 
                                 <div className="modal-actions">

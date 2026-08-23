@@ -451,8 +451,29 @@ const updateProduct = async (req, res) => {
         // UPDATE ONLY PROVIDED FIELDS
         // ========================================
 
-        // If new value exists, update it.
-        // Otherwise keep old value.
+        // Process remaining existing images and newly uploaded images
+        let updatedImages = [];
+
+        if (images) {
+            // Support passing image paths directly (like absolute strings or cached paths)
+            if (typeof images === "string" && images.startsWith("[")) {
+                try {
+                    updatedImages = JSON.parse(images);
+                } catch {
+                    updatedImages = [images];
+                }
+            } else {
+                updatedImages = Array.isArray(images) ? images : [images];
+            }
+        } else {
+            updatedImages = product.images || [];
+        }
+
+        // Merge newly uploaded files if selected
+        if (req.files && req.files.length > 0) {
+            const newPaths = req.files.map(file => `/uploads/products/${file.filename}`);
+            updatedImages = [...updatedImages, ...newPaths];
+        }
 
         product.name = name ?? product.name;
 
@@ -466,7 +487,7 @@ const updateProduct = async (req, res) => {
 
         product.brand = brand ?? product.brand;
 
-        product.images = images ?? product.images;
+        product.images = updatedImages;
 
         product.stock = stock ?? product.stock;
 

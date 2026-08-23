@@ -95,7 +95,7 @@ function Products() {
                 setLoading(true);
                 setError("");
 
-                const params = { page, limit: 16 };
+                const params = { page, limit: 15 };
                 if (search.trim())   params.search   = search.trim();
                 if (category)        params.category = category;
                 if (brand.trim())    params.brand    = brand.trim();

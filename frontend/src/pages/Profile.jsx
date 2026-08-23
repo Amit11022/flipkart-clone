@@ -158,13 +158,29 @@ function Profile() {
                             <div className="action-buttons">
 
                                 {user.role === "admin" && (
-                                    <button
-                                        className="action-btn admin-action"
-                                        onClick={() => navigate("/admin/add-product")}
-                                        id="profile-add-product"
-                                    >
-                                        ➕ Add New Product
-                                    </button>
+                                    <>
+                                        <button
+                                            className="action-btn admin-action"
+                                            onClick={() => navigate("/admin/add-product")}
+                                            id="profile-add-product"
+                                        >
+                                            ➕ Add New Product
+                                        </button>
+                                        <button
+                                            className="action-btn admin-action"
+                                            onClick={() => navigate("/admin/manage-products")}
+                                            id="profile-update-product"
+                                        >
+                                            ✏️ Update Product
+                                        </button>
+                                        <button
+                                            className="action-btn admin-action"
+                                            onClick={() => navigate("/admin/manage-products")}
+                                            id="profile-delete-product"
+                                        >
+                                            ❌ Delete Product
+                                        </button>
+                                    </>
                                 )}
 
                                 <button

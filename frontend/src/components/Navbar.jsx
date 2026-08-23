@@ -105,11 +105,7 @@ function Navbar() {
                             👤 {user.name.split(" ")[0]}
                         </Link>
 
-                        {user.role === "admin" && (
-                            <Link to="/admin/add-product" className="navbar-admin" title="Add Product">
-                                ➕ Add Product
-                            </Link>
-                        )}
+
 
                         <Link to="/orders" className="navbar-orders">
                             📦 Orders

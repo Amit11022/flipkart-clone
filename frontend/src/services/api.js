@@ -7,6 +7,13 @@ import axios from "axios";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
+// ========================================
+// IMAGE URL RESOLVER HELPER
+// ========================================
+//
+// Resolves relative image paths uploaded locally or absolute URLs 
+// (e.g. Unsplash, cloud storage) to render properly in the browser.
+//
 export const getImageUrl = (imagePath) => {
     if (!imagePath) return "https://placehold.co/250x250?text=No+Image";
     if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {

@@ -525,18 +525,13 @@ function ProductDetails() {
                         PRODUCT IMAGE
                     ======================================== */}
 
-                    <div className="product-image-section">
-
-
-                        <img
-
-                            src={imageUrl}
-
-                            alt={product.name}
-
-                        />
-
-
+                    <div className="product-details-images">
+                        <div className="main-image-container">
+                            <img
+                                src={imageUrl}
+                                alt={product.name}
+                            />
+                        </div>
                     </div>
 
 

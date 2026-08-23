@@ -68,7 +68,7 @@ const seedData = async () => {
                 stock: 50,
                 rating: 4.5,
                 numReviews: 1540,
-                images: ["https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/iphone_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -94,7 +94,7 @@ const seedData = async () => {
                 stock: 35,
                 rating: 4.3,
                 numReviews: 540,
-                images: ["https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/android_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -107,7 +107,7 @@ const seedData = async () => {
                 stock: 30,
                 rating: 4.7,
                 numReviews: 450,
-                images: ["https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/android_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -120,7 +120,7 @@ const seedData = async () => {
                 stock: 45,
                 rating: 4.4,
                 numReviews: 320,
-                images: ["https://images.unsplash.com/photo-1565849906660-af4ee3d5e899?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/android_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -133,7 +133,7 @@ const seedData = async () => {
                 stock: 40,
                 rating: 4.5,
                 numReviews: 780,
-                images: ["https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/android_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -146,7 +146,7 @@ const seedData = async () => {
                 stock: 12,
                 rating: 4.8,
                 numReviews: 120,
-                images: ["https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/android_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -176,7 +176,7 @@ const seedData = async () => {
                 stock: 20,
                 rating: 4.7,
                 numReviews: 890,
-                images: ["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/laptop_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -189,7 +189,7 @@ const seedData = async () => {
                 stock: 30,
                 rating: 4.3,
                 numReviews: 412,
-                images: ["https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/laptop_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -202,7 +202,7 @@ const seedData = async () => {
                 stock: 18,
                 rating: 4.4,
                 numReviews: 325,
-                images: ["https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/laptop_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -215,7 +215,7 @@ const seedData = async () => {
                 stock: 50,
                 rating: 4.1,
                 numReviews: 610,
-                images: ["https://images.unsplash.com/photo-1496181130204-755241524eab?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/laptop_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -228,7 +228,7 @@ const seedData = async () => {
                 stock: 12,
                 rating: 4.6,
                 numReviews: 145,
-                images: ["https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/laptop_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -245,7 +245,7 @@ const seedData = async () => {
                 stock: 15,
                 rating: 4.6,
                 numReviews: 870,
-                images: ["https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -258,7 +258,7 @@ const seedData = async () => {
                 stock: 8,
                 rating: 4.9,
                 numReviews: 125,
-                images: ["https://images.unsplash.com/photo-1552533880-805814099317?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -271,7 +271,7 @@ const seedData = async () => {
                 stock: 10,
                 rating: 4.8,
                 numReviews: 310,
-                images: ["https://images.unsplash.com/photo-1461151351721-39672d4d54d5?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -284,7 +284,7 @@ const seedData = async () => {
                 stock: 25,
                 rating: 4.3,
                 numReviews: 940,
-                images: ["https://images.unsplash.com/photo-1601944179066-297cbd374b3a?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -297,7 +297,7 @@ const seedData = async () => {
                 stock: 12,
                 rating: 4.7,
                 numReviews: 245,
-                images: ["https://images.unsplash.com/photo-1509281373149-e957c6296406?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -310,7 +310,7 @@ const seedData = async () => {
                 stock: 20,
                 rating: 4.4,
                 numReviews: 1205,
-                images: ["https://images.unsplash.com/photo-1593789198777-f29bc259780e?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/tv_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -340,7 +340,7 @@ const seedData = async () => {
                 stock: 50,
                 rating: 4.4,
                 numReviews: 890,
-                images: ["https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/earbuds_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -353,7 +353,7 @@ const seedData = async () => {
                 stock: 30,
                 rating: 4.6,
                 numReviews: 620,
-                images: ["https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/earbuds_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -366,7 +366,7 @@ const seedData = async () => {
                 stock: 50,
                 rating: 4.5,
                 numReviews: 1105,
-                images: ["https://images.unsplash.com/photo-1608156639585-b3a032ef9689?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/earbuds_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -396,7 +396,7 @@ const seedData = async () => {
                 stock: 45,
                 rating: 4.6,
                 numReviews: 1205,
-                images: ["https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/shoes_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -409,7 +409,7 @@ const seedData = async () => {
                 stock: 40,
                 rating: 4.7,
                 numReviews: 830,
-                images: ["https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/shoes_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -422,7 +422,7 @@ const seedData = async () => {
                 stock: 75,
                 rating: 4.5,
                 numReviews: 2310,
-                images: ["https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/shoes_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -452,7 +452,7 @@ const seedData = async () => {
                 stock: 25,
                 rating: 4.5,
                 numReviews: 310,
-                images: ["https://images.unsplash.com/photo-1585338107529-13afc5f02586?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/appliance_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -465,7 +465,7 @@ const seedData = async () => {
                 stock: 15,
                 rating: 4.4,
                 numReviews: 480,
-                images: ["https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/appliance_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -495,7 +495,7 @@ const seedData = async () => {
                 stock: 20,
                 rating: 4.3,
                 numReviews: 760,
-                images: ["https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/appliance_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -508,7 +508,7 @@ const seedData = async () => {
                 stock: 15,
                 rating: 4.6,
                 numReviews: 530,
-                images: ["https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/appliance_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -525,7 +525,7 @@ const seedData = async () => {
                 stock: 120,
                 rating: 4.4,
                 numReviews: 1280,
-                images: ["https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/beauty_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -538,7 +538,7 @@ const seedData = async () => {
                 stock: 200,
                 rating: 4.3,
                 numReviews: 3200,
-                images: ["https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/beauty_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -551,7 +551,7 @@ const seedData = async () => {
                 stock: 80,
                 rating: 4.2,
                 numReviews: 1050,
-                images: ["https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/beauty_premium.jpg"],
                 seller: sellerUser._id
             },
 
@@ -568,7 +568,7 @@ const seedData = async () => {
                 stock: 300,
                 rating: 4.6,
                 numReviews: 4500,
-                images: ["https://images.unsplash.com/photo-1581798459219-318e76aecc7b?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/grocery_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -581,7 +581,7 @@ const seedData = async () => {
                 stock: 150,
                 rating: 4.5,
                 numReviews: 1800,
-                images: ["https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/grocery_premium.jpg"],
                 seller: sellerUser._id
             },
             {
@@ -594,7 +594,7 @@ const seedData = async () => {
                 stock: 100,
                 rating: 4.4,
                 numReviews: 920,
-                images: ["https://images.unsplash.com/photo-1586444248902-2f64eddc13df?w=600&auto=format&fit=crop&q=80"],
+                images: ["/static/products/grocery_premium.jpg"],
                 seller: sellerUser._id
             }
         ];

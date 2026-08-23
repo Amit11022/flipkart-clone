@@ -1,6 +1,14 @@
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const dotenv = require("dotenv");
+const dns = require("dns");
+
+dns.setDefaultResultOrder("ipv4first");
+try {
+    dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch (e) {
+    console.warn("Could not set custom DNS servers:", e.message);
+}
 
 // Load env variables
 dotenv.config();

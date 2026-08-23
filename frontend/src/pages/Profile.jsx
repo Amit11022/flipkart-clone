@@ -157,6 +157,16 @@ function Profile() {
 
                             <div className="action-buttons">
 
+                                {user.role === "admin" && (
+                                    <button
+                                        className="action-btn admin-action"
+                                        onClick={() => navigate("/admin/add-product")}
+                                        id="profile-add-product"
+                                    >
+                                        ➕ Add New Product
+                                    </button>
+                                )}
+
                                 <button
                                     className="action-btn"
                                     onClick={() => navigate("/products")}

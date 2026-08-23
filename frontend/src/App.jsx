@@ -16,6 +16,8 @@ import OrderHistory  from "./pages/OrderHistory";
 import Checkout      from "./pages/Checkout";
 import OrderSuccess  from "./pages/OrderSuccess";
 import Toast         from "./components/Toast";
+import AdminRoute    from "./components/AdminRoute";
+import AddProduct    from "./pages/AddProduct";
 
 
 function App() {
@@ -85,6 +87,18 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <OrderSuccess />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* PROTECTED ADMIN ADD PRODUCT */}
+                <Route
+                    path="/admin/add-product"
+                    element={
+                        <ProtectedRoute>
+                            <AdminRoute>
+                                <AddProduct />
+                            </AdminRoute>
                         </ProtectedRoute>
                     }
                 />

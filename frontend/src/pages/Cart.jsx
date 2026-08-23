@@ -9,7 +9,7 @@ import {
     removeFromCart,
     clearCart
 } from "../services/cartService";
-import { API_BASE_URL } from "../services/api";
+import { getImageUrl } from "../services/api";
 
 
 function Cart() {
@@ -177,9 +177,7 @@ function Cart() {
 
                                 const product = item.product;
                                 const price   = product.discountPrice || product.price;
-                                const image   = product.images?.length > 0
-                                    ? `${API_BASE_URL}${product.images[0]}`
-                                    : "https://placehold.co/150x150?text=No+Image";
+                                const image   = getImageUrl(product.images && product.images[0]);
 
 
                                 return (

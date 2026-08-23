@@ -7,6 +7,14 @@ import axios from "axios";
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
+export const getImageUrl = (imagePath) => {
+    if (!imagePath) return "https://placehold.co/250x250?text=No+Image";
+    if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+        return imagePath;
+    }
+    return `${API_BASE_URL}${imagePath}`;
+};
+
 const api = axios.create({
 
     // Backend API base URL

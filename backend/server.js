@@ -1,32 +1,76 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
+const multer = require("multer");
+const path = require("path");
+
+dotenv.config({ path: path.join(__dirname, ".env") });
 
 const connectDB = require("./config/db");
+const { isCloudinaryConfigured } = require("./config/cloudinary");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
-
 const productRoutes = require("./routes/productRoutes");
-
-const path = require("path");
 const cartRoutes = require("./routes/cartRoutes");
 const orderRoutes = require("./routes/orderRoutes");
 
-dotenv.config();
-
 const app = express();
 
-// Connect MongoDB
-connectDB();
+// CORS (allows all origins unless CLIENT_URL is configured)
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+    : [];
 
-// Middleware
-app.use(cors());
+app.use(
+    cors({
+        origin: (origin, callback) => {
+            if (!origin || allowedOrigins.length === 0) {
+                return callback(null, true);
+            }
+            const normalizedOrigin = origin.replace(/\/+$/, "");
+            if (
+                allowedOrigins.includes(normalizedOrigin) ||
+                allowedOrigins.includes("*")
+            ) {
+                return callback(null, true);
+            }
+            return callback(new Error(`CORS blocked for origin: ${origin}`));
+        },
+        credentials: true
+    })
+);
+
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Database connection middleware to ensure DB is connected before serving requests
-app.use(async (req, res, next) => {
+// Static assets (bundled seeded product images + local dev uploads fallback)
+app.use("/static", express.static(path.join(__dirname, "static")));
+if (!process.env.VERCEL) {
+    app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+}
+
+// Health / root routes (do not block on DB cold start)
+app.get("/", (req, res) => {
+    res.json({
+        success: true,
+        message: "Flipkart Clone API is running"
+    });
+});
+
+app.get("/api/health", (req, res) => {
+    res.json({
+        success: true,
+        status: "ok",
+        storage: isCloudinaryConfigured() ? "cloudinary" : "unconfigured",
+        mongoConfigured: Boolean(process.env.MONGO_URI)
+    });
+});
+
+// Ensure MongoDB connection before handling API routes
+app.use("/api", async (req, res, next) => {
     try {
         await connectDB();
         next();
@@ -40,34 +84,45 @@ app.use(async (req, res, next) => {
     }
 });
 
-
 app.use("/api/auth", authRoutes);
-
 app.use("/api/users", userRoutes);
-
 app.use("/api/products", productRoutes);
-
-const uploadsPath = process.env.VERCEL
-    ? "/tmp/uploads"
-    : path.join(__dirname, "uploads");
-
-app.use("/uploads", express.static(uploadsPath));
-
-app.use("/static", express.static(path.join(__dirname, "static")));
-
 app.use("/api/cart", cartRoutes);
 app.use("/api/orders", orderRoutes);
 
-// Test route
-app.get("/", (req, res) => {
-    res.json({
-        message: "Flipkart Clone API is running"
+// 404 handler
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: `Route not found: ${req.originalUrl}`
+    });
+});
+
+// Global error handler (including Multer upload errors)
+app.use((err, req, res, next) => {
+    if (err instanceof multer.MulterError) {
+        return res.status(400).json({
+            success: false,
+            message: err.message
+        });
+    }
+
+    const statusCode = err.statusCode || err.status || 500;
+    console.error("Unhandled error:", err.message);
+    return res.status(statusCode).json({
+        success: false,
+        message: err.message || "Server error"
     });
 });
 
 const PORT = process.env.PORT || 5000;
 
-if (process.env.NODE_ENV !== "production" || !process.env.VERCEL) {
+// Start HTTP server only when executed directly (local dev / Render)
+if (require.main === module) {
+    connectDB().catch((error) => {
+        console.error("Initial MongoDB connection error:", error.message);
+    });
+
     app.listen(PORT, () => {
         console.log(`Server running on port ${PORT}`);
     });

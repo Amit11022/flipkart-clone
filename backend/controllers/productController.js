@@ -1,5 +1,7 @@
 const { validationResult } = require("express-validator");
 const Product = require("../models/Product");
+const { uploadProductImages } = require("../middleware/uploadMiddleware");
+const { deleteFromCloudinaryByUrl } = require("../config/cloudinary");
 
 // ========================================
 // CREATE PRODUCT
@@ -51,13 +53,9 @@ const createProduct = async (req, res) => {
         // GET UPLOADED IMAGES
         // ========================================
 
-        // Get image paths from uploaded files
-        const images = req.files
-            ? req.files.map(file => {
-
-                return `/uploads/products/${file.filename}`;
-
-            })
+        // Get image URLs from uploaded files (Cloudinary in production)
+        const images = req.files && req.files.length > 0
+            ? await uploadProductImages(req.files)
             : [];
 
         // Show image paths in console
@@ -102,11 +100,11 @@ const createProduct = async (req, res) => {
         // Handle server error
         console.log(error);
 
-        res.status(500).json({
+        res.status(error.statusCode || 500).json({
 
             success: false,
 
-            message: "Server error"
+            message: error.statusCode ? error.message : "Server error"
         });
     }
 };
@@ -469,9 +467,11 @@ const updateProduct = async (req, res) => {
             updatedImages = product.images || [];
         }
 
+        const previousImages = Array.isArray(product.images) ? [...product.images] : [];
+
         // Merge newly uploaded files if selected
         if (req.files && req.files.length > 0) {
-            const newPaths = req.files.map(file => `/uploads/products/${file.filename}`);
+            const newPaths = await uploadProductImages(req.files);
             updatedImages = [...updatedImages, ...newPaths];
         }
 
@@ -495,6 +495,16 @@ const updateProduct = async (req, res) => {
         const updatedProduct =
             await product.save();
 
+        // Best-effort cleanup for removed Cloudinary images
+        const removedImages = previousImages.filter(
+            (img) => !updatedImages.includes(img)
+        );
+        if (removedImages.length > 0) {
+            await Promise.allSettled(
+                removedImages.map((img) => deleteFromCloudinaryByUrl(img))
+            );
+        }
+
         // Send updated product
         res.status(200).json({
 
@@ -510,11 +520,11 @@ const updateProduct = async (req, res) => {
         // Handle server error
         console.log(error);
 
-        res.status(500).json({
+        res.status(error.statusCode || 500).json({
 
             success: false,
 
-            message: "Server error"
+            message: error.statusCode ? error.message : "Server error"
         });
     }
 };
@@ -543,8 +553,17 @@ const deleteProduct = async (req, res) => {
             });
         }
 
+        const imagesToDelete = Array.isArray(product.images) ? [...product.images] : [];
+
         // Delete product from database
         await product.deleteOne();
+
+        // Best-effort cleanup of stored Cloudinary images
+        if (imagesToDelete.length > 0) {
+            await Promise.allSettled(
+                imagesToDelete.map((img) => deleteFromCloudinaryByUrl(img))
+            );
+        }
 
         // Send success response
         res.status(200).json({

@@ -5,30 +5,44 @@ import axios from "axios";
 // AXIOS API INSTANCE
 // ========================================
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+const stripTrailingSlash = (url = "") => url.replace(/\/+$/, "");
+
+const rawApiUrl = import.meta.env.VITE_API_URL
+    ? stripTrailingSlash(import.meta.env.VITE_API_URL)
+    : "";
+
+export const API_BASE_URL = stripTrailingSlash(
+    import.meta.env.VITE_API_BASE_URL ||
+    (rawApiUrl ? rawApiUrl.replace(/\/api$/, "") : "http://localhost:5000")
+);
 
 // ========================================
 // IMAGE URL RESOLVER HELPER
 // ========================================
 //
 // Resolves relative image paths uploaded locally or absolute URLs 
-// (e.g. Unsplash, cloud storage) to render properly in the browser.
+// (e.g. Cloudinary, Unsplash, S3) to render properly in the browser.
 //
 export const getImageUrl = (imagePath) => {
     if (!imagePath) return "https://placehold.co/250x250?text=No+Image";
-    if (imagePath.startsWith("http://") || imagePath.startsWith("https://")) {
+    if (
+        imagePath.startsWith("http://") ||
+        imagePath.startsWith("https://") ||
+        imagePath.startsWith("data:")
+    ) {
         return imagePath;
     }
-    return `${API_BASE_URL}${imagePath}`;
+    const normalizedPath = imagePath.startsWith("/") ? imagePath : `/${imagePath}`;
+    return `${API_BASE_URL}${normalizedPath}`;
 };
 
 const api = axios.create({
 
     // Backend API base URL
-    baseURL: import.meta.env.VITE_API_URL || `${API_BASE_URL}/api`,
+    baseURL: rawApiUrl || `${API_BASE_URL}/api`,
 
-    // Request timeout
-    timeout: 10000
+    // Request timeout (allow time for serverless/Render cold starts and image uploads)
+    timeout: 30000
 
 });
 
